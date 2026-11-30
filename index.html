@@ -67,6 +67,7 @@ mark { white-space: nowrap; }
 .cards { display: grid; gap: 40px; }
 .cards.two { grid-template-columns: 1fr 1fr; }
 .cards.three { grid-template-columns: repeat(3, 1fr); }
+.cards.four { grid-template-columns: repeat(4, 1fr); gap: 32px; }
 .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
 .groups { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
 .steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 28px; }
@@ -85,10 +86,11 @@ mark { white-space: nowrap; }
 .frac > span:first-child { padding: 0 18px 10px; border-bottom: 3px solid currentColor; }
 .frac > span:last-child { padding: 10px 18px 0; }
 .bars { display: flex; flex-direction: column; gap: 36px; width: 100%; }
-.bar-row { display: grid; grid-template-columns: 300px 1fr 140px; align-items: center; gap: 28px; }
-.duo-row { display: grid; grid-template-columns: 110px 1fr 170px; align-items: center; gap: 24px; }
+.bar-row { display: grid; grid-template-columns: 300px 1fr 200px; align-items: center; gap: 28px; }
+.duo-row { display: grid; grid-template-columns: 110px 1fr 250px; align-items: center; gap: 24px; }
 .duo { display: flex; flex-direction: column; gap: 10px; }
 .bar { position: relative; height: 56px; }
+.bar-v { white-space: nowrap; }
 .duo .bar { height: 30px; }
 .bar i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; transition: width 1.2s cubic-bezier(.16,1,.3,1) .35s; }
 .slide.visible .bar i { width: calc(var(--v) * 1%); }
@@ -185,6 +187,8 @@ body.editing [contenteditable="true"]:focus { outline: 2px solid #ffc800; }
 .card p { font-size: 26px; line-height: 1.6; color: var(--body); }
 .card p b { color: var(--ink); }
 .cards.two .card h3 { font-size: 34px; }
+.cards.four .card h3 { font-size: 34px; }
+.cards.four .card p { font-size: 24px; }
 .col .cards.two .card p { font-size: 24px; }
 .card.def { background: var(--red); border: none; padding: 48px; color: #fff; }
 .card.def .card-k, .card.def p { color: #fff; }
@@ -312,7 +316,10 @@ table.items td:last-child { color: var(--body-2); }
 .pair { border-top: 6px solid var(--ink); padding-top: 26px; display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 40px; row-gap: 10px; align-items: center; }
 .pair-stem { grid-row: span 2; font-size: 140px; font-weight: 900; line-height: 1; background: var(--red); color: #fff; padding: 10px 26px; }
 .pair-nums { display: flex; align-items: baseline; gap: 22px; font-weight: 900; }
-.pn-a { font-size: 64px; color: var(--faded); } .pair-nums i { font-style: normal; font-size: 52px; color: var(--muted); } .pn-b { font-size: 108px; color: var(--hl); letter-spacing: -.03em; }
+.pn-a { font-size: 46px; color: var(--faded); } .pair-nums i { font-style: normal; font-size: 40px; color: var(--muted); } .pn-b { font-size: 80px; color: var(--hl); letter-spacing: -.03em; }
+.pair-stem { white-space: nowrap; align-self: start; font-size: 110px; line-height: 1.15; padding: 16px 22px 4px; }
+.pair { min-width: 0; }
+.pair-nums { white-space: nowrap; }
 .pair p { font-size: 28px; line-height: 1.5; }
 
 /* === RECHECK === */
@@ -395,7 +402,7 @@ table.items td:last-child { color: var(--body-2); }
     <ol class="toc">
       <li><b>01</b><strong>서론</strong><span>이론적 배경 · 연구 목적 · 가설</span></li>
       <li><b>02</b><strong>연구 방법</strong><span>대상 · 변인 · 절차 · 자극</span></li>
-      <li><b>03</b><strong>연구 결과</strong><span>평균 비교 · t-검정 · 문항별 분석</span></li>
+      <li><b>03</b><strong>연구 결과</strong><span>평균 비교 · 유의성 검증 · 문항별 분석</span></li>
       <li><b>04</b><strong>논의</strong><span>결론 · 의의 · 한계와 제언</span></li>
     </ol>
   </div>
@@ -500,9 +507,9 @@ table.items td:last-child { color: var(--body-2); }
   <header class="hd"><span class="eyebrow">연구 방법 ①</span><h2>대상과 변인</h2></header>
   <div class="bd split">
     <div class="col">
-      <div class="stat"><span class="stat-n">100</span><span class="stat-u">명</span></div>
-      <div class="split-bar"><span class="sb-a">실험군 50</span><span class="sb-b">대조군 50</span></div>
-      <p class="caption">온라인 링크 무작위 배정 · 중복 참여 방지</p>
+      <div class="stat"><span class="stat-n">86</span><span class="stat-u">명</span></div>
+      <div class="split-bar" style="grid-template-columns: 41fr 45fr"><span class="sb-a">자연 집단 41</span><span class="sb-b">일상 사물 집단 45</span></div>
+      <p class="caption">최종 분석 대상 · 전체 수집 100명 중 사후 문항 ‘그렇다’ 응답 11명, 지시문 위반(한 어간에 단어 2개 이상) 3명 제외<br>온라인 링크 무작위 배정 · 중복 참여 방지</p>
     </div>
     <div class="col">
       <div class="rows">
@@ -578,7 +585,7 @@ table.items td:last-child { color: var(--body-2); }
 <section class="slide s-divider">
   <div class="dv-num">03</div>
   <h2 class="dv-title">연구 결과</h2>
-  <p class="dv-sub">평균 비교 · t-검정 · 문항별 분석</p>
+  <p class="dv-sub">평균 비교 · 유의성 검증 · 문항별 분석</p>
   <div class="deco"></div>
 </section>
 
@@ -588,14 +595,14 @@ table.items td:last-child { color: var(--body-2); }
   <div class="bd split-wide">
     <div class="col">
       <div class="bars big">
-        <div class="bar-row hot"><span class="bar-l">실험집단 · 자연</span><div class="bar" style="--v:58.5"><i></i></div><b class="bar-v">2.34</b></div>
-        <div class="bar-row"><span class="bar-l">통제집단 · 일상</span><div class="bar" style="--v:43"><i></i></div><b class="bar-v">1.72</b></div>
+        <div class="bar-row hot"><span class="bar-l">자연 집단 · 41명</span><div class="bar" style="--v:77.5"><i></i></div><b class="bar-v">3.10</b></div>
+        <div class="bar-row"><span class="bar-l">일상 사물 집단 · 45명</span><div class="bar" style="--v:61.75"><i></i></div><b class="bar-v">2.47</b></div>
       </div>
-      <p class="caption">10문항 중 자연 단어 산출 개수 평균</p>
+      <p class="caption">10문항 중 자연 단어 산출 개수 평균 · 최종 분석 86명</p>
     </div>
     <div class="col callout">
-      <span class="callout-n">+0.62</span>
-      <p>실험집단이 평균 0.62개 더 많이 산출</p>
+      <span class="callout-n">+0.63</span>
+      <p>실험집단이 평균 0.63개 더 많이 산출</p>
     </div>
   </div>
 </section>
@@ -605,18 +612,18 @@ table.items td:last-child { color: var(--body-2); }
   <header class="hd"><span class="eyebrow">연구 결과 ②</span><h2>문항별로 나눠 보면</h2></header>
   <div class="bd">
     <table class="items">
-      <thead><tr><th>유형</th><th>문항</th><th>자연군</th><th>사물군</th><th>차이</th><th>주요 자연 응답</th></tr></thead>
+      <thead><tr><th>유형</th><th>문항</th><th>자연군</th><th>사물군</th><th>차이(%p)</th><th>주요 자연 응답 (자연군)</th></tr></thead>
       <tbody>
-        <tr class="g1 first"><td rowspan="4">강한 점화</td><td class="st">단_</td><td>20%</td><td>0%</td><td class="d"><span class="db" style="--v:20"></span>+20</td><td>단풍</td></tr>
-        <tr class="g1"><td class="st">생_</td><td>22%</td><td>8%</td><td class="d"><span class="db" style="--v:14"></span>+14</td><td>생명 · 생물 · 생화</td></tr>
-        <tr class="g1"><td class="st">노_</td><td>18%</td><td>4%</td><td class="d"><span class="db" style="--v:14"></span>+14</td><td>노을 · 노루 · 노송</td></tr>
-        <tr class="g1"><td class="st">가_</td><td>12%</td><td>2%</td><td class="d"><span class="db" style="--v:10"></span>+10</td><td>가을 · 가지 · 가재</td></tr>
-        <tr class="g2 first"><td rowspan="3">고빈도 기저</td><td class="st">폭_</td><td>62%</td><td>60%</td><td class="d"><span class="db" style="--v:2"></span>+2</td><td>폭포 · 폭설 · 폭풍</td></tr>
-        <tr class="g2"><td class="st">황_</td><td>40%</td><td>36%</td><td class="d"><span class="db" style="--v:4"></span>+4</td><td>황새 · 황소 · 황사</td></tr>
-        <tr class="g2"><td class="st">백_</td><td>28%</td><td>28%</td><td class="d"><span class="db" style="--v:0"></span>0</td><td>백조 · 백합 · 백로</td></tr>
-        <tr class="g3 first"><td rowspan="3">미미 · 역전</td><td class="st">장_</td><td>6%</td><td>2%</td><td class="d"><span class="db" style="--v:4"></span>+4</td><td>장미 · 장마</td></tr>
-        <tr class="g3"><td class="st">동_</td><td>22%</td><td>24%</td><td class="d neg"><span class="db" style="--v:2"></span>−2</td><td>동물 · 동백 · 동해</td></tr>
-        <tr class="g3"><td class="st">진_</td><td>4%</td><td>8%</td><td class="d neg"><span class="db" style="--v:4"></span>−4</td><td>진주</td></tr>
+        <tr class="g1 first"><td rowspan="4">점화 뚜렷</td><td class="st">노_</td><td>22.0%</td><td>4.4%</td><td class="d"><span class="db" style="--v:17.5"></span>+17.5</td><td>노을 · 노루</td></tr>
+        <tr class="g1"><td class="st">생_</td><td>39.0%</td><td>26.7%</td><td class="d"><span class="db" style="--v:12.4"></span>+12.4</td><td>생명 · 생선 · 생강</td></tr>
+        <tr class="g1"><td class="st">가_</td><td>9.8%</td><td>0.0%</td><td class="d"><span class="db" style="--v:9.8"></span>+9.8</td><td>가을 · 가슴 · 가재</td></tr>
+        <tr class="g1"><td class="st">단_</td><td>31.7%</td><td>24.4%</td><td class="d"><span class="db" style="--v:7.3"></span>+7.3</td><td>단풍 · 단감</td></tr>
+        <tr class="g2 first"><td rowspan="2">고빈도 기저</td><td class="st">황_</td><td>82.9%</td><td>73.3%</td><td class="d"><span class="db" style="--v:9.6"></span>+9.6</td><td>황도 · 황새 · 황사</td></tr>
+        <tr class="g2"><td class="st">폭_</td><td>68.3%</td><td>60.0%</td><td class="d"><span class="db" style="--v:8.3"></span>+8.3</td><td>폭포 · 폭설 · 폭풍</td></tr>
+        <tr class="g3 first"><td rowspan="4">미미 · 역전</td><td class="st">장_</td><td>9.8%</td><td>4.4%</td><td class="d"><span class="db" style="--v:5.3"></span>+5.3</td><td>장미 · 장어 · 장마</td></tr>
+        <tr class="g3"><td class="st">진_</td><td>2.4%</td><td>0.0%</td><td class="d"><span class="db" style="--v:2.4"></span>+2.4</td><td>진땀</td></tr>
+        <tr class="g3"><td class="st">동_</td><td>24.4%</td><td>28.9%</td><td class="d neg"><span class="db" style="--v:4.5"></span>−4.5</td><td>동물 · 동백</td></tr>
+        <tr class="g3"><td class="st">백_</td><td>19.5%</td><td>24.4%</td><td class="d neg"><span class="db" style="--v:4.9"></span>−4.9</td><td>백조 · 백합 · 백야</td></tr>
       </tbody>
     </table>
   </div>
@@ -624,41 +631,40 @@ table.items td:last-child { color: var(--body-2); }
 
 <!-- 19 · 강한 점화 4문항 -->
 <section class="slide s-content">
-  <header class="hd"><span class="eyebrow">연구 결과 ② · 강한 점화</span><h2>차이는 네 문항에 몰려 있었다</h2></header>
+  <header class="hd"><span class="eyebrow">연구 결과 ② · 점화 뚜렷</span><h2>차이는 네 문항에 몰려 있었다</h2></header>
   <div class="bd stack">
     <div class="pairs">
       <div class="pair">
-        <span class="pair-stem">단_</span>
-        <div class="pair-nums"><span class="pn-a">0%</span><i>→</i><span class="pn-b">20%</span></div>
-        <p>사물군은 0명, 자연군은 10명이 <b>‘단풍’</b></p>
+        <span class="pair-stem">노_</span>
+        <div class="pair-nums"><span class="pn-a">4.4%</span><i>→</i><span class="pn-b">22.0%</span></div>
+        <p><b>노을 · 노루</b> 산출이 약 5배 (사물군 2명 → 자연군 9명)</p>
       </div>
       <div class="pair">
-        <span class="pair-stem">노_</span>
-        <div class="pair-nums"><span class="pn-a">4%</span><i>→</i><span class="pn-b">18%</span></div>
-        <p><b>노을 · 노루</b> 산출이 4.5배</p>
+        <span class="pair-stem">생_</span>
+        <div class="pair-nums"><span class="pn-a">26.7%</span><i>→</i><span class="pn-b">39.0%</span></div>
+        <p><b>‘생명’</b> 자연군 8명 · 사물군 1명</p>
       </div>
     </div>
-    <p class="body wide">생_ +14%p · 가_ +10%p까지, 전체 차이(+0.62개)의 대부분이 이 4문항에서 발생 → 일상어와 자연어가 <mark>적절히 경합하는 어간</mark>에서 점화가 가장 강하게 작동</p>
+    <p class="body wide">가_ +9.8%p, 단_ +7.3%p(‘단풍’ 자연군 7명 · 사물군 0명)까지 네 문항이 전체 차이(+0.63개)의 약 4분의 3 → 일상어와 자연어가 <mark>적절히 경합하는 어간</mark>에서 점화가 가장 강하게 작동</p>
   </div>
 </section>
 
 <!-- 20 · 천장 효과 -->
 <section class="slide s-content">
-  <header class="hd"><span class="eyebrow">연구 결과 ② · 천장 효과</span><h2>원래부터 자연이 떠오르는 어간</h2></header>
+  <header class="hd"><span class="eyebrow">연구 결과 ② · 고빈도 기저</span><h2>원래부터 자연이 떠오르는 어간</h2></header>
   <div class="bd split ceiling">
     <div class="col">
       <div class="bars duo">
-        <div class="duo-row"><span class="bar-l">폭_</span><div class="duo"><div class="bar hot" style="--v:62"><i></i></div><div class="bar" style="--v:60"><i></i></div></div><b class="bar-v">62 / 60</b></div>
-        <div class="duo-row"><span class="bar-l">황_</span><div class="duo"><div class="bar hot" style="--v:40"><i></i></div><div class="bar" style="--v:36"><i></i></div></div><b class="bar-v">40 / 36</b></div>
-        <div class="duo-row"><span class="bar-l">백_</span><div class="duo"><div class="bar hot" style="--v:28"><i></i></div><div class="bar" style="--v:28"><i></i></div></div><b class="bar-v">28 / 28</b></div>
+        <div class="duo-row"><span class="bar-l">황_</span><div class="duo"><div class="bar hot" style="--v:82.9"><i></i></div><div class="bar" style="--v:73.3"><i></i></div></div><b class="bar-v">82.9 / 73.3</b></div>
+        <div class="duo-row"><span class="bar-l">폭_</span><div class="duo"><div class="bar hot" style="--v:68.3"><i></i></div><div class="bar" style="--v:60"><i></i></div></div><b class="bar-v">68.3 / 60.0</b></div>
       </div>
-      <p class="caption">자연군 / 사물군 자연 응답 비율(%) · ‘폭’ 하면 이미 ‘폭포’</p>
+      <p class="caption">자연군 / 사물군 자연 응답 비율(%) · 사물군도 이미 60% 이상</p>
       <div class="card def"><span class="card-k">CEILING EFFECT · 천장 효과</span><p>평소 연상 확률이 이미 높아, 처치와 무관하게 두 집단 모두 상한선 근처에 몰려 차이를 구별하기 어려운 측정 한계</p></div>
     </div>
     <div class="col">
       <div class="rows">
-        <div class="row"><span class="row-k">황_</span><p><b>40% vs 36%</b> · 20명 / 18명<br>자연군은 <b>황새 · 황사</b>, 사물군은 <b>황소</b> 위주<br>최다 응답 ‘황도’(28명)는 동음이의어라 채점 제외</p></div>
-        <div class="row"><span class="row-k">백_</span><p><b>28% vs 28%</b> · 14명 / 14명<br>자연 응답은 <b>백조 · 백합 · 백로</b>, <b>차이 0</b><br>그 밖엔 백수 · 백지 같은 일상어가 다수</p></div>
+        <div class="row"><span class="row-k">황_</span><p><b>82.9% vs 73.3%</b> · 34명 / 33명<br>최다 응답 <b>‘황도’(26명)</b>도 재채점에서 자연물로 인정<br>자연군은 황새 · 황사, 사물군은 황소가 많음</p></div>
+        <div class="row"><span class="row-k">폭_</span><p><b>68.3% vs 60.0%</b> · 28명 / 27명<br><b>‘폭포’</b> 하나로만 34명(자연 20 · 사물 14)<br>차이는 있으나 기저가 높아 점화로 보기 어려움</p></div>
       </div>
     </div>
   </div>
@@ -666,12 +672,13 @@ table.items td:last-child { color: var(--body-2); }
 
 <!-- 21 · 일상 고빈도 -->
 <section class="slide s-content">
-  <header class="hd"><span class="eyebrow">연구 결과 ② · 일상어 우세</span><h2>일상어가 너무 강했던 어간</h2></header>
+  <header class="hd"><span class="eyebrow">연구 결과 ② · 미미 · 역전</span><h2>일상어가 너무 강했던 어간</h2></header>
   <div class="bd">
-    <div class="cards three">
-      <div class="card"><span class="card-k">진_ · 4% / 8%</span><h3>진심 · 진실 · 진짜</h3><p>초고빈도 일상어가 지배적이라, 진흙 · 진주 같은 자연 단어의 접근성이 낮음</p></div>
-      <div class="card"><span class="card-k">동_ · 22% / 24%</span><h3>동기 25회 · 동물 19회</h3><p>두 집단 모두에서 고르게 나타나 집단 간 차이가 없음</p></div>
-      <div class="card"><span class="card-k">장_ · 6% / 2%</span><h3>장기 · 장소 · 장난</h3><p>자연 단어(장미 · 장마) 자체가 드물게 떠올라 차이가 미미</p></div>
+    <div class="cards four">
+      <div class="card"><span class="card-k">진_ · 2.4% / 0%</span><h3>진실 · 진심 · 진짜</h3><p>초고빈도 일상어가 지배적, 자연 응답은 ‘진땀’ 1건뿐</p></div>
+      <div class="card"><span class="card-k">장_ · 9.8% / 4.4%</span><h3>장기 · 장소 · 장난</h3><p>자연 단어(장미 · 장어 · 장마) 자체가 드물어 차이가 작음</p></div>
+      <div class="card"><span class="card-k">동_ · 24.4% / 28.9%</span><h3>동기 23회 · 동물 18회</h3><p>‘동물’이 두 집단 9명씩 같아 사물군이 오히려 약간 높음</p></div>
+      <div class="card"><span class="card-k">백_ · 19.5% / 24.4%</span><h3>백수 · 백지 · 백조</h3><p>‘백조’는 두 집단 5명씩 같고, 사물군의 ‘백합’(4명)이 차이를 만듦</p></div>
     </div>
   </div>
 </section>
@@ -690,10 +697,10 @@ table.items td:last-child { color: var(--body-2); }
   <div class="bd stack">
     <p class="statement">사전에 노출된 <mark>의미 범주</mark>가<br>이후의 언어 산출을 촉진한다</p>
     <div class="facts">
-      <div class="fact"><b>2.34</b><span>자연군 평균</span></div>
-      <div class="fact"><b>1.72</b><span>사물군 평균</span></div>
-      <div class="fact"><b>2.68</b><span>t (&gt; 1.98)</span></div>
-      <div class="fact hot"><b>.0087</b><span>p (&lt; .01)</span></div>
+      <div class="fact"><b>3.10</b><span>자연 집단 평균 (41명)</span></div>
+      <div class="fact"><b>2.47</b><span>일상 사물 집단 평균 (45명)</span></div>
+      <div class="fact"><b>2.38</b><span>t (&gt; 1.99, df = 84)</span></div>
+      <div class="fact hot"><b>.020</b><span>p (&lt; .05)</span></div>
     </div>
     <p class="caption">단, 짧은 노출 직후의 즉각적 어휘 접근성 촉진을 보인 것이며, 장기 기억 정착이나 학습 성취도 향상을 직접 입증한 것은 아님</p>
   </div>
@@ -717,8 +724,8 @@ table.items td:last-child { color: var(--body-2); }
   <div class="bd split">
     <div class="col">
       <div class="rows">
-        <div class="row"><span class="row-k">폭_</span><p>폭포 · 폭설 연상이 너무 흔해 두 집단 모두 60% 이상 → <b>천장 효과</b></p></div>
-        <div class="row"><span class="row-k">진_</span><p>진심 · 진실 · 진짜가 압도적 → <b>점화가 묻힘</b></p></div>
+        <div class="row"><span class="row-k">폭_</span><p>폭포 · 폭설 연상이 너무 흔해 두 집단 모두 60% 이상(황_은 73% 이상) → <b>천장 효과</b></p></div>
+        <div class="row"><span class="row-k">진_</span><p>진실 · 진심 · 진짜가 압도적, 자연 응답은 1건 → <b>점화가 묻힘</b></p></div>
       </div>
     </div>
     <div class="col">
@@ -733,14 +740,14 @@ table.items td:last-child { color: var(--body-2); }
   <div class="bd split">
     <div class="col">
       <div class="bars big">
-        <div class="bar-row hot"><span class="bar-l">사물군 ‘가방’</span><div class="bar" style="--v:40"><i></i></div><b class="bar-v">40%</b></div>
-        <div class="bar-row"><span class="bar-l">자연군 ‘가방’</span><div class="bar" style="--v:12"><i></i></div><b class="bar-v">12%</b></div>
+        <div class="bar-row hot"><span class="bar-l">사물군 ‘가방’</span><div class="bar" style="--v:42.2"><i></i></div><b class="bar-v">42.2%</b></div>
+        <div class="bar-row"><span class="bar-l">자연군 ‘가방’</span><div class="bar" style="--v:14.6"><i></i></div><b class="bar-v">14.6%</b></div>
       </div>
-      <p class="caption">첫 음절이 겹친 6번 문항에서 ‘가방’ 응답이 3배 이상</p>
+      <p class="caption">첫 음절이 겹친 6번 문항에서 ‘가방’ 응답이 약 3배 (19명 vs 6명)</p>
     </div>
     <div class="col">
       <p class="body">첫 음절을 같게 설계했다면, 순수한 의미적 점화가 아니라 <b>단순 단어 회상(반복 점화)</b>을 측정했을 것 → 첫 음절을 분리한 설계가 타당했음을 역설적으로 보여 줌</p>
-      <div class="recheck"><span class="card-k">재검증 · 가_ 제외 9문항</span><p><b>p = .0087</b> → <b>p = .0246</b></p><p class="caption">여전히 p &lt; .05, 결론 유지</p></div>
+      <div class="recheck"><span class="card-k">재검증 · 가_ 제외 9문항</span><p><b>p = .020</b> → <b>p = .041</b></p><p class="caption">여전히 p &lt; .05, 결론 유지</p></div>
     </div>
   </div>
 </section>
