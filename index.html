@@ -59,6 +59,10 @@ img, video, canvas, svg { max-width: 100%; max-height: 100%; }
 .hd h2 { margin: 0; }
 .bd.split { display: grid; grid-template-columns: 1.05fr 1fr; gap: 96px; align-items: center; }
 .bd.split-wide { display: grid; grid-template-columns: 1.6fr 1fr; gap: 96px; align-items: center; }
+.inner.split-wide { display: grid; grid-template-columns: 1.6fr 1fr; gap: 96px; align-items: center; }
+.exclude { display: grid; grid-template-columns: 1fr 1.3fr 1.3fr 1fr; gap: 40px; }
+.exclude li { position: relative; display: flex; flex-direction: column; gap: 4px; }
+.exclude li + li::before { content: "→"; position: absolute; left: -30px; top: 34px; }
 .bd.stack { display: flex; flex-direction: column; justify-content: center; gap: 44px; }
 mark { white-space: nowrap; }
 .bd:not(.split):not(.split-wide):not(.stack) { display: flex; flex-direction: column; justify-content: center; }
@@ -282,6 +286,17 @@ body.editing [contenteditable="true"]:focus { outline: 2px solid #ffc800; }
 .duo-row .bar-v { font-size: 34px; }
 .callout { border-left: 6px solid var(--hl); padding-left: 48px; }
 .callout-n { font-size: 200px; font-weight: 900; color: var(--hl); line-height: 1; letter-spacing: -.04em; }
+/* Exclusion flow on the results slide: collected → exclusions → analysed */
+.results-flow { gap: 56px; }
+.exclude li { border-top: 4px solid var(--ink); padding-top: 14px; }
+.exclude li::before { color: var(--muted); font-size: 24px; }
+.exclude small { font-family: var(--font-mono); font-size: 17px; color: var(--muted); letter-spacing: .02em; }
+.exclude b { font-size: 44px; font-weight: 900; letter-spacing: -.02em; line-height: 1.1; }
+.exclude span { font-size: 20px; color: var(--body); line-height: 1.4; }
+.exclude li.minus b { color: var(--muted); }
+.exclude li.final { border-top-color: var(--hl); }
+.exclude li.final b, .exclude li.final small { color: var(--hl); }
+.results-flow .callout-n { font-size: 170px; }
 .callout p { font-size: 32px; font-weight: 700; line-height: 1.5; }
 
 /* === FORMULA + FACTS === */
@@ -508,9 +523,9 @@ table.items td:last-child { color: var(--body-2); }
   <header class="hd"><span class="eyebrow">연구 방법 ①</span><h2>대상과 변인</h2></header>
   <div class="bd split">
     <div class="col">
-      <div class="stat"><span class="stat-n">86</span><span class="stat-u">명</span></div>
-      <div class="split-bar" style="grid-template-columns: 41fr 45fr"><span class="sb-a">자연군 41</span><span class="sb-b">사물군 45</span></div>
-      <p class="caption">최종 분석 대상 · 전체 수집 100명 중 사후 점검에서 ‘의도적으로 참고했다’고 답한 11명, 지시문 위반(한 어간에 단어 2개 이상) 3명 제외<br>온라인 링크 무작위 배정 · 중복 참여 방지</p>
+      <div class="stat"><span class="stat-n">100</span><span class="stat-u">명</span></div>
+      <div class="split-bar"><span class="sb-a">자연군 50</span><span class="sb-b">사물군 50</span></div>
+      <p class="caption">온라인 링크 무작위 배정 · 중복 참여 방지</p>
     </div>
     <div class="col">
       <div class="rows">
@@ -593,7 +608,14 @@ table.items td:last-child { color: var(--body-2); }
 <!-- 17 · 평균 비교 -->
 <section class="slide s-content">
   <header class="hd"><span class="eyebrow">연구 결과 ①</span><h2>자연 단어, 평균 몇 개?</h2></header>
-  <div class="bd split-wide">
+  <div class="bd stack results-flow">
+    <ol class="exclude">
+      <li><small>수집</small><b>100명</b><span>온라인 응답 전체</span></li>
+      <li class="minus"><small>제외 ① 의도적 참고</small><b>−11명</b><span>사후 점검에서 ‘의도적으로 참고했다’</span></li>
+      <li class="minus"><small>제외 ② 지시문 위반</small><b>−3명</b><span>한 어간에 단어 2개 이상 입력</span></li>
+      <li class="final"><small>최종 분석</small><b>86명</b><span>자연군 41 · 사물군 45</span></li>
+    </ol>
+    <div class="inner split-wide">
     <div class="col">
       <div class="bars big">
         <div class="bar-row hot"><span class="bar-l">자연군 · 41명</span><div class="bar" style="--v:77.5"><i></i></div><b class="bar-v">3.10</b></div>
@@ -604,6 +626,7 @@ table.items td:last-child { color: var(--body-2); }
     <div class="col callout">
       <span class="callout-n">+0.63</span>
       <p>자연군이 평균 0.63개 더 많이 산출</p>
+    </div>
     </div>
   </div>
 </section>
