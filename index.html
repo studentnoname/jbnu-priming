@@ -299,12 +299,13 @@ body.editing [contenteditable="true"]:focus { outline: 2px solid #ffc800; }
 /* === TABLE === */
 table.items { font-size: 26px; }
 table.items th { text-align: left; font-family: var(--font-mono); font-weight: 500; font-size: 18px; letter-spacing: .06em; color: var(--muted); padding: 0 16px 14px; border-bottom: 4px solid var(--ink); }
-table.items td { padding: 11px 16px; border-bottom: 1px solid var(--line); font-weight: 500; }
+table.items td { padding: 8px 16px; border-bottom: 1px solid var(--line); font-weight: 500; }
 table.items tr.first td { border-top: 3px solid var(--ink); }
 table.items tbody tr:first-child td { border-top: none; }
 table.items td[rowspan] { font-weight: 900; vertical-align: top; padding-top: 14px; }
 table.items tr.g1 td[rowspan] { color: var(--hl); }
 table.items td.st { font-weight: 900; }
+.table-note { margin-top: 18px; }
 table.items td.d { font-weight: 900; }
 table.items tr.g1 td.d { color: var(--hl); }
 .db { background: var(--ink); }
@@ -475,7 +476,7 @@ table.items td:last-child { color: var(--body-2); }
       </div>
       <div class="cmp hot">
         <span class="card-k">본 연구 · 의미적 점화</span>
-        <div class="flow"><span>하늘 · 바다 · 나무</span><i>→</i><span>노_</span><i>→</i><span>노을 ?</span></div>
+        <div class="flow"><span>하늘 · 바다 · 나무</span><i>→</i><span>노_</span><i>→</i><span>노을?</span></div>
         <p>같은 단어 없이, ‘자연’이라는 <b>범주</b>만 먼저 보여 준다</p>
       </div>
     </div>
@@ -489,7 +490,7 @@ table.items td:last-child { color: var(--body-2); }
     <p class="question">자연 단어를 먼저 본 사람은,<br><mark>전혀 다른 빈칸</mark>에서도 자연을 떠올릴까?</p>
     <div class="rows">
       <div class="row"><span class="row-k">연구 목적</span><p>자연 관련 단어에 대한 사전 노출이, 이후 전혀 다른 어간 완성 과제에서 자연 단어 산출을 촉진하는지 검증</p></div>
-      <div class="row"><span class="row-k">연구 가설</span><p>자연 단어 노출 집단(실험군)은 일상 사물 단어 노출 집단(대조군)보다 자연 단어를 <b>통계적으로 유의미하게 더 많이</b> 산출할 것이다</p></div>
+      <div class="row"><span class="row-k">연구 가설</span><p>자연 단어 노출 집단(<b>자연군</b>, 실험군)은 일상 사물 단어 노출 집단(<b>사물군</b>, 대조군)보다 자연 단어를 <b>통계적으로 유의미하게 더 많이</b> 산출할 것이다</p></div>
     </div>
   </div>
 </section>
@@ -508,8 +509,8 @@ table.items td:last-child { color: var(--body-2); }
   <div class="bd split">
     <div class="col">
       <div class="stat"><span class="stat-n">86</span><span class="stat-u">명</span></div>
-      <div class="split-bar" style="grid-template-columns: 41fr 45fr"><span class="sb-a">자연 집단 41</span><span class="sb-b">일상 사물 집단 45</span></div>
-      <p class="caption">최종 분석 대상 · 전체 수집 100명 중 사후 문항 ‘그렇다’ 응답 11명, 지시문 위반(한 어간에 단어 2개 이상) 3명 제외<br>온라인 링크 무작위 배정 · 중복 참여 방지</p>
+      <div class="split-bar" style="grid-template-columns: 41fr 45fr"><span class="sb-a">자연군 41</span><span class="sb-b">사물군 45</span></div>
+      <p class="caption">최종 분석 대상 · 전체 수집 100명 중 사후 점검에서 ‘의도적으로 참고했다’고 답한 11명, 지시문 위반(한 어간에 단어 2개 이상) 3명 제외<br>온라인 링크 무작위 배정 · 중복 참여 방지</p>
     </div>
     <div class="col">
       <div class="rows">
@@ -551,9 +552,9 @@ table.items td:last-child { color: var(--body-2); }
   <header class="hd"><span class="eyebrow">연구 방법 ③</span><h2>사전 노출 단어</h2></header>
   <div class="bd">
     <div class="groups">
-      <div class="group hot"><span class="card-k">실험군 · 자연</span>
+      <div class="group hot"><span class="card-k">자연군 (실험군)</span>
         <div class="chips"><span>하늘</span><span>바다</span><span>나무</span><span>바람</span><span>구름</span><span>파도</span><span>호수</span><span>안개</span><span>햇빛</span><span>모래</span></div></div>
-      <div class="group"><span class="card-k">대조군 · 일상 사물</span>
+      <div class="group"><span class="card-k">사물군 (대조군)</span>
         <div class="chips"><span>가방</span><span>신발</span><span>의자</span><span>책상</span><span>창문</span><span>시계</span><span>침대</span><span>연필</span><span>지갑</span><span>우산</span></div></div>
     </div>
   </div>
@@ -564,8 +565,8 @@ table.items td:last-child { color: var(--body-2); }
   <header class="hd"><span class="eyebrow">연구 방법 ③</span><h2>어간 완성 10문항</h2></header>
   <div class="bd stack">
     <div class="stem-grid"><span>단_</span><span>생_</span><span>진_</span><span>장_</span><span>동_</span><span>가_</span><span>백_</span><span>황_</span><span>폭_</span><span>노_</span></div>
-    <p class="body wide">노출 단어와 <b>앞글자 중복을 배제</b>하고, 어간 자체에 자연 힌트가 없는 <b>중립 어간</b>으로 구성</p>
-    <p class="caption">단, 대조군 ‘가방’과 6번 ‘가_’가 일부 겹침 → 논의에서 다룸</p>
+    <p class="body wide">노출 단어와 <b>앞 글자 중복을 배제</b>하고, 어간 자체에 자연 힌트가 없는 <b>중립 어간</b>으로 구성</p>
+    <p class="caption">단, 사물군 노출 단어 ‘가방’과 6번 ‘가_’가 일부 겹침 → 논의에서 다룸</p>
   </div>
 </section>
 
@@ -595,14 +596,14 @@ table.items td:last-child { color: var(--body-2); }
   <div class="bd split-wide">
     <div class="col">
       <div class="bars big">
-        <div class="bar-row hot"><span class="bar-l">자연 집단 · 41명</span><div class="bar" style="--v:77.5"><i></i></div><b class="bar-v">3.10</b></div>
-        <div class="bar-row"><span class="bar-l">일상 사물 집단 · 45명</span><div class="bar" style="--v:61.75"><i></i></div><b class="bar-v">2.47</b></div>
+        <div class="bar-row hot"><span class="bar-l">자연군 · 41명</span><div class="bar" style="--v:77.5"><i></i></div><b class="bar-v">3.10</b></div>
+        <div class="bar-row"><span class="bar-l">사물군 · 45명</span><div class="bar" style="--v:61.75"><i></i></div><b class="bar-v">2.47</b></div>
       </div>
       <p class="caption">10문항 중 자연 단어 산출 개수 평균 · 최종 분석 86명</p>
     </div>
     <div class="col callout">
       <span class="callout-n">+0.63</span>
-      <p>실험집단이 평균 0.63개 더 많이 산출</p>
+      <p>자연군이 평균 0.63개 더 많이 산출</p>
     </div>
   </div>
 </section>
@@ -626,6 +627,7 @@ table.items td:last-child { color: var(--body-2); }
         <tr class="g3"><td class="st">백_</td><td>19.5%</td><td>24.4%</td><td class="d neg"><span class="db" style="--v:4.9"></span>−4.9</td><td>백조 · 백합 · 백야</td></tr>
       </tbody>
     </table>
+    <p class="caption table-note">분류 기준 · 사물군 비율 60% 이상 → 고빈도 기저 / 그 밖에 차이 +7%p 이상 → 점화 뚜렷 / 나머지 → 미미 · 역전</p>
   </div>
 </section>
 
@@ -646,6 +648,7 @@ table.items td:last-child { color: var(--body-2); }
       </div>
     </div>
     <p class="body wide">가_ +9.8%p, 단_ +7.3%p(‘단풍’ 자연군 7명 · 사물군 0명)까지 네 문항이 전체 차이(+0.63개)의 약 4분의 3 → 일상어와 자연어가 <mark>적절히 경합하는 어간</mark>에서 점화가 가장 강하게 작동</p>
+    <p class="caption">※ 가_는 사물군의 ‘가방’ 응답(42.2%)이 자연 단어 산출을 가로막았을 가능성이 있어 해석에 주의 (논의 ③ 참고)</p>
   </div>
 </section>
 
@@ -677,7 +680,7 @@ table.items td:last-child { color: var(--body-2); }
     <div class="cards four">
       <div class="card"><span class="card-k">진_ · 2.4% / 0%</span><h3>진실 · 진심 · 진짜</h3><p>초고빈도 일상어가 지배적, 자연 응답은 ‘진땀’ 1건뿐</p></div>
       <div class="card"><span class="card-k">장_ · 9.8% / 4.4%</span><h3>장기 · 장소 · 장난</h3><p>자연 단어(장미 · 장어 · 장마) 자체가 드물어 차이가 작음</p></div>
-      <div class="card"><span class="card-k">동_ · 24.4% / 28.9%</span><h3>동기 23회 · 동물 18회</h3><p>‘동물’이 두 집단 9명씩 같아 사물군이 오히려 약간 높음</p></div>
+      <div class="card"><span class="card-k">동_ · 24.4% / 28.9%</span><h3>동기 23명 · 동물 18명</h3><p>‘동물’은 9명씩 같고, 사물군에서 동백 · 동면 · 동결이 더 나와 오히려 약간 높음</p></div>
       <div class="card"><span class="card-k">백_ · 19.5% / 24.4%</span><h3>백수 · 백지 · 백조</h3><p>‘백조’는 두 집단 5명씩 같고, 사물군의 ‘백합’(4명)이 차이를 만듦</p></div>
     </div>
   </div>
@@ -697,8 +700,8 @@ table.items td:last-child { color: var(--body-2); }
   <div class="bd stack">
     <p class="statement">사전에 노출된 <mark>의미 범주</mark>가<br>이후의 언어 산출을 촉진한다</p>
     <div class="facts">
-      <div class="fact"><b>3.10</b><span>자연 집단 평균 (41명)</span></div>
-      <div class="fact"><b>2.47</b><span>일상 사물 집단 평균 (45명)</span></div>
+      <div class="fact"><b>3.10</b><span>자연군 평균 (41명)</span></div>
+      <div class="fact"><b>2.47</b><span>사물군 평균 (45명)</span></div>
       <div class="fact"><b>2.38</b><span>t (&gt; 1.99, df = 84)</span></div>
       <div class="fact hot"><b>.020</b><span>p (&lt; .05)</span></div>
     </div>
@@ -711,8 +714,8 @@ table.items td:last-child { color: var(--body-2); }
   <header class="hd"><span class="eyebrow">논의 ② · 실험의 의의</span><h2>이 실험이 보여 준 것</h2></header>
   <div class="bd">
     <div class="cards three numbered">
-      <div class="card"><span class="card-k">01</span><h3>순수 의미적 점화 실증</h3><p>노출 단어와 검사 단어를 겹치지 않게 하고 방해과제로 단기기억을 지웠는데도 자연 단어 산출이 증가 → ‘자연’ 범주가 무의식적으로 활성화</p></div>
-      <div class="card"><span class="card-k">02</span><h3>점화가 커지는 조건</h3><p>단_ · 생_ · 노_ · 가_처럼 일상어와 자연어가 적절히 경합하는 어간에서 효과가 가장 뚜렷</p></div>
+      <div class="card"><span class="card-k">01</span><h3>순수 의미적 점화 실증</h3><p>노출 단어와 검사 단어를 겹치지 않게 하고 방해과제로 단기기억 시연을 소거했는데도 자연 단어 산출이 증가 → ‘자연’ 범주가 무의식적으로 활성화</p></div>
+      <div class="card"><span class="card-k">02</span><h3>점화가 커지는 조건</h3><p>노_ · 생_ · 가_ · 단_처럼 일상어와 자연어가 적절히 경합하는 어간에서 효과가 가장 뚜렷</p></div>
       <div class="card"><span class="card-k">03</span><h3>학습 맥락에의 시사점</h3><p>짧은 노출만으로 연상과 사고의 방향이 달라질 수 있음 → 학습 환경 조성 · 사전 맥락 제시의 중요성</p></div>
     </div>
   </div>
@@ -758,7 +761,7 @@ table.items td:last-child { color: var(--body-2); }
   <div class="bd split">
     <div class="col">
       <p class="lede">화면 집중도, 주변 소음, 소요 시간을 <mark>완벽히 통제하기 어려웠다</mark></p>
-      <p class="body">‘2음절 명사 1개’ 지시에서 벗어난 일부 이탈 응답도 발생</p>
+      <p class="body">‘2음절 명사 1개’ 지시에서 벗어난 일부 이탈 응답도 발생 (3명 분석 제외)</p>
     </div>
     <div class="col">
       <div class="card hot"><span class="card-k">제언</span><h3>정밀도 높이기</h3><p>오프라인 대면 실험 병행, 입력 글자 수 · 응답 시간 제한 기능 추가</p></div>
