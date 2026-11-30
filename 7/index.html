@@ -189,6 +189,15 @@ body.editing [contenteditable="true"]:focus { outline: 2px solid #ffc800; }
 .card.def { background: var(--red); border: none; padding: 48px; color: #fff; }
 .card.def .card-k, .card.def p { color: #fff; }
 .card.def h3 { font-size: 56px; }
+/* Ceiling-effect slide: bars + compact definition left, per-stem detail rows right */
+.ceiling .bars { gap: 24px; }
+.ceiling .col { gap: 24px; }
+.ceiling .card.def { padding: 28px 36px; gap: 10px; }
+.ceiling .card.def p { font-size: 22px; line-height: 1.55; }
+.ceiling .row { grid-template-columns: 110px 1fr; gap: 24px; padding: 26px 0; }
+.ceiling .row-k { font-size: 48px; color: var(--ink); }
+.ceiling .row p { font-size: 27px; line-height: 1.55; }
+.ceiling .row p b { color: var(--hl); }
 
 /* === TOC === */
 .toc li { border-top: 6px solid var(--ink); padding-top: 28px; display: flex; flex-direction: column; gap: 16px; }
@@ -584,27 +593,7 @@ table.items td:last-child { color: var(--body-2); }
   </div>
 </section>
 
-<!-- 18 · t-검정 -->
-<section class="slide s-content">
-  <header class="hd"><span class="eyebrow">연구 결과 ①</span><h2>우연일까? 독립표본 t-검정</h2></header>
-  <div class="bd stack">
-    <div class="formula">
-      <span class="f-t">t</span><i>=</i>
-      <span class="frac"><span>2.34 − 1.72</span><span>√( 1.66 / 50 + 1.02 / 50 )</span></span><i>=</i>
-      <span class="frac"><span>0.62</span><span>0.2315</span></span><i>≈</i>
-      <b class="f-res">2.68</b>
-    </div>
-    <div class="facts">
-      <div class="fact"><b>2.68</b><span>검정통계량 t</span></div>
-      <div class="fact"><b>98</b><span>자유도 (100 − 2)</span></div>
-      <div class="fact"><b>1.98</b><span>임계치 (α = .05, 양측)</span></div>
-      <div class="fact hot"><b>.0087</b><span>유의확률 p (&lt; .01)</span></div>
-    </div>
-    <p class="verdict">t = 2.68 &gt; 1.98 → <mark>통계적으로 유의미, 가설 지지</mark></p>
-  </div>
-</section>
-
-<!-- 19 · 문항별 결과 표 -->
+<!-- 18 · 문항별 결과 표 -->
 <section class="slide s-content">
   <header class="hd"><span class="eyebrow">연구 결과 ②</span><h2>문항별로 나눠 보면</h2></header>
   <div class="bd">
@@ -626,7 +615,7 @@ table.items td:last-child { color: var(--body-2); }
   </div>
 </section>
 
-<!-- 20 · 강한 점화 4문항 -->
+<!-- 19 · 강한 점화 4문항 -->
 <section class="slide s-content">
   <header class="hd"><span class="eyebrow">연구 결과 ② · 강한 점화</span><h2>차이는 네 문항에 몰려 있었다</h2></header>
   <div class="bd stack">
@@ -646,10 +635,10 @@ table.items td:last-child { color: var(--body-2); }
   </div>
 </section>
 
-<!-- 21 · 천장 효과 -->
+<!-- 20 · 천장 효과 -->
 <section class="slide s-content">
   <header class="hd"><span class="eyebrow">연구 결과 ② · 천장 효과</span><h2>원래부터 자연이 떠오르는 어간</h2></header>
-  <div class="bd split">
+  <div class="bd split ceiling">
     <div class="col">
       <div class="bars duo">
         <div class="duo-row"><span class="bar-l">폭_</span><div class="duo"><div class="bar hot" style="--v:62"><i></i></div><div class="bar" style="--v:60"><i></i></div></div><b class="bar-v">62 / 60</b></div>
@@ -657,14 +646,18 @@ table.items td:last-child { color: var(--body-2); }
         <div class="duo-row"><span class="bar-l">백_</span><div class="duo"><div class="bar hot" style="--v:28"><i></i></div><div class="bar" style="--v:28"><i></i></div></div><b class="bar-v">28 / 28</b></div>
       </div>
       <p class="caption">자연군 / 사물군 자연 응답 비율(%) · ‘폭’ 하면 이미 ‘폭포’</p>
+      <div class="card def"><span class="card-k">CEILING EFFECT · 천장 효과</span><p>평소 연상 확률이 이미 높아, 처치와 무관하게 두 집단 모두 상한선 근처에 몰려 차이를 구별하기 어려운 측정 한계</p></div>
     </div>
     <div class="col">
-      <div class="card def"><span class="card-k">CEILING EFFECT</span><h3>천장 효과</h3><p>특정 반응의 평소 연상 확률이 이미 너무 높아, 처치와 무관하게 두 집단 모두 상한선 근처에 몰려 차이를 구별할 수 없는 측정 한계</p></div>
+      <div class="rows">
+        <div class="row"><span class="row-k">황_</span><p><b>40% vs 36%</b> · 20명 / 18명<br>자연군은 <b>황새 · 황사</b>, 사물군은 <b>황소</b> 위주<br>최다 응답 ‘황도’(28명)는 동음이의어라 채점 제외</p></div>
+        <div class="row"><span class="row-k">백_</span><p><b>28% vs 28%</b> · 14명 / 14명<br>자연 응답은 <b>백조 · 백합 · 백로</b>, <b>차이 0</b><br>그 밖엔 백수 · 백지 같은 일상어가 다수</p></div>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- 22 · 일상 고빈도 -->
+<!-- 21 · 일상 고빈도 -->
 <section class="slide s-content">
   <header class="hd"><span class="eyebrow">연구 결과 ② · 일상어 우세</span><h2>일상어가 너무 강했던 어간</h2></header>
   <div class="bd">
@@ -676,7 +669,7 @@ table.items td:last-child { color: var(--body-2); }
   </div>
 </section>
 
-<!-- 23 · DIVIDER 04 -->
+<!-- 22 · DIVIDER 04 -->
 <section class="slide s-divider">
   <div class="dv-num">04</div>
   <h2 class="dv-title">논의</h2>
@@ -684,7 +677,7 @@ table.items td:last-child { color: var(--body-2); }
   <div class="deco"></div>
 </section>
 
-<!-- 24 · 결론 -->
+<!-- 23 · 결론 -->
 <section class="slide s-content">
   <header class="hd"><span class="eyebrow">논의 ① · 연구 결론</span><h2>가설은 지지되었다</h2></header>
   <div class="bd stack">
@@ -699,7 +692,7 @@ table.items td:last-child { color: var(--body-2); }
   </div>
 </section>
 
-<!-- 25 · 의의 -->
+<!-- 24 · 의의 -->
 <section class="slide s-content">
   <header class="hd"><span class="eyebrow">논의 ② · 실험의 의의</span><h2>이 실험이 보여 준 것</h2></header>
   <div class="bd">
@@ -711,7 +704,7 @@ table.items td:last-child { color: var(--body-2); }
   </div>
 </section>
 
-<!-- 26 · 한계 ① 기저 빈도 -->
+<!-- 25 · 한계 ① 기저 빈도 -->
 <section class="slide s-content">
   <header class="hd"><span class="eyebrow">논의 ③ · 한계와 제언 1</span><h2>문항마다 출발선이 달랐다</h2></header>
   <div class="bd split">
@@ -727,7 +720,7 @@ table.items td:last-child { color: var(--body-2); }
   </div>
 </section>
 
-<!-- 27 · 한계 ② 가방 / 가_ -->
+<!-- 26 · 한계 ② 가방 / 가_ -->
 <section class="slide s-content">
   <header class="hd"><span class="eyebrow">논의 ③ · 한계와 제언 2</span><h2>‘가방’과 ‘가_’가 알려 준 것</h2></header>
   <div class="bd split">
@@ -745,7 +738,7 @@ table.items td:last-child { color: var(--body-2); }
   </div>
 </section>
 
-<!-- 28 · 한계 ③ 온라인 -->
+<!-- 27 · 한계 ③ 온라인 -->
 <section class="slide s-content">
   <header class="hd"><span class="eyebrow">논의 ③ · 한계와 제언 3</span><h2>온라인 실험의 환경 통제</h2></header>
   <div class="bd split">
@@ -759,7 +752,7 @@ table.items td:last-child { color: var(--body-2); }
   </div>
 </section>
 
-<!-- 29 · CLOSING -->
+<!-- 28 · CLOSING -->
 <section class="slide s-closing">
   <p class="cl-lead">보는 것이, 떠올리는 것을 바꾼다</p>
   <h2 class="cl-title">감사합니다</h2>
